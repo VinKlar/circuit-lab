@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сборка схем · Резисторы</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/multimeter.css">
+  <link rel="stylesheet" href="/practice.css">
+  <script src="/lab.js" type="module"></script>
+</head>
+<body>
+  <nav class="frame module-back practice-nav" aria-label="Модуль и схемы">
+    <a href="/modules/resistors">Модуль «Резисторы»</a>
+    <a href="/modules/resistors/flashlight" data-scenario="flashlight">Фонарик</a>
+    <a href="/modules/resistors/flashlight?circuit=switch" data-scenario="switch">Выключатель</a>
+    <a href="/modules/resistors/flashlight?circuit=parallel" data-scenario="parallel">Две ветви</a>
+  </nav>
+  <header class="frame practice-header">
+    <h1 id="practice-title">Сборка схем</h1>
+    <p class="intro" id="practice-intro"></p>
+  </header>
+  <div class="frame probe-dock" id="flashlight-probe-dock">
+    <output id="flashlight-reading" aria-hidden="true"></output>
+  </div>
+  <main class="frame lab">
+    <section class="workspace" aria-labelledby="board-title">
+      <section class="tray" aria-labelledby="tray-title">
+        <h2 id="tray-title">Лоток деталей</h2>
+        <p>Перетащи деталь на стол или нажми «Взять».</p>
+        <div id="inventory" class="inventory"></div>
+      </section>
+      <div class="toolbar">
+        <h2 id="board-title">Рабочий стол</h2>
+        <div class="actions">
+          <button type="button" id="power" aria-pressed="false" disabled>Включить питание</button>
+          <button type="button" id="probe-mode" aria-pressed="false">Щупы</button>
+          <button type="button" id="undo" disabled>Убрать провод</button>
+          <button type="button" id="reset">Сбросить</button>
+        </div>
+      </div>
+      <p class="instruction" id="instruction" role="status">Возьми детали из лотка.</p>
+      <div class="board practice-board" id="board">
+        <canvas id="wires" aria-hidden="true"></canvas>
+        <p class="practice-empty" id="empty-board">Перетащи сюда батарейки, резистор и другие детали.</p>
+      </div>
+      <div class="result" id="circuit-result" role="status">Питание выключено.</div>
+      <details class="connections">
+        <summary>Подключённые провода <span id="wire-count">(0)</span></summary>
+        <ul id="wire-list"></ul>
+      </details>
+    </section>
+    <aside class="sidebar" aria-label="Задания и приборы">
+      <details class="instrument" open>
+        <summary>Мультиметр</summary>
+        <div id="flashlight-meter"></div>
+      </details>
+      <section class="panel">
+        <h2>Задания</h2>
+        <ol class="tasks" id="tasks"></ol>
+        <details class="hint">
+          <summary>Подсказка по соединениям</summary>
+          <p id="circuit-hint"></p>
+        </details>
+        <details class="hint">
+          <summary>Как прочитать кольца</summary>
+          <p>Первые два кольца дают число, третье — множитель, золотое — допуск ±5%.</p>
+          <a href="/modules/resistors" target="_blank" rel="noopener">Открыть таблицу цветов в новой вкладке</a>
+        </details>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

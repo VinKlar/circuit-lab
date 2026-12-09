@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резисторы · Практикум</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/resistors.css">
+  <link rel="stylesheet" href="/multimeter.css">
+  <script type="module" src="/resistors.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <p class="eyebrow">Практикум по схемотехнике</p>
+      <h1>Резисторы</h1>
+      <p class="intro">Измерь сопротивление, прочитай цветные кольца и подбери маркировку под заданный номинал.</p>
+    </div>
+  </header>
+  <main class="frame">
+    <nav class="exercise-nav" aria-label="Упражнения">
+      <a href="/">Все модули</a>
+      <button type="button" data-stage="measure" aria-current="step">1. Измерь</button>
+      <button type="button" data-stage="read">2. Прочитай маркировку</button>
+      <button type="button" data-stage="build">3. Подбери кольца</button>
+      <a href="/modules/resistors/flashlight">Сборка схем</a>
+      <a href="/sandbox">Песочница</a>
+    </nav>
+    <div class="resistor-lab">
+      <div class="probe-dock" id="resistor-probe-dock">
+        <output id="mobile-reading" aria-hidden="true"></output>
+      </div>
+      <section class="panel exercise" id="measure">
+        <h2 tabindex="-1">Измерь неизвестные резисторы</h2>
+        <p>Перетащи кончики обоих щупов на ножки одного резистора. Запиши показание мультиметра и выбери единицу измерения.</p>
+        <div class="sample-grid" id="samples"></div>
+        <div class="exercise-foot">
+          <p id="measure-progress" role="status">Проверено 0 из 4</p>
+          <button type="button" id="go-read" disabled>Перейти к маркировке</button>
+        </div>
+      </section>
+      <section class="panel exercise" id="read" hidden>
+        <h2 tabindex="-1">Прочитай цветные кольца</h2>
+        <p>Начни слева. Первые два кольца дают цифры, третье задаёт множитель. Четвёртое показывает допуск. Найди номинал по таблице цветов.</p>
+        <div id="read-part"></div>
+        <form id="read-form" class="read-form">
+          <label for="read-value">Какой номинал у резистора?</label>
+          <div class="entry">
+            <input id="read-value" inputmode="decimal" required autocomplete="off" placeholder="Число">
+            <select id="read-unit" aria-label="Единица номинала">
+              <option value="1">Ом</option>
+              <option value="1000">кОм</option>
+            </select>
+            <button type="submit">Проверить</button>
+          </div>
+        </form>
+        <div class="exercise-foot">
+          <p id="read-feedback" role="status"></p>
+          <button type="button" id="go-build" disabled>Перейти к подбору</button>
+        </div>
+      </section>
+      <section class="panel exercise" id="build" hidden>
+        <h2 tabindex="-1">Подбери цветные кольца</h2>
+        <p>Выбери четыре кольца для заданного номинала. Перетащи щупы к ножкам. Показание мультиметра может отличаться от номинала в пределах допуска.</p>
+        <div class="round">
+          <p id="round-number">Раунд 1 из 5</p>
+          <strong id="round-target"></strong>
+        </div>
+        <div id="build-part"></div>
+        <div class="band-controls" id="band-controls"></div>
+        <div class="exercise-foot">
+          <p id="build-feedback" role="status">Выбери цвета и приложи щупы к обеим ножкам.</p>
+          <button type="button" id="next-round" disabled>Следующий раунд</button>
+          <a href="/modules/resistors/flashlight" id="go-flashlight" hidden>Перейти к сборке схем</a>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="Прибор и справка">
+        <details class="instrument" open>
+          <summary>Настройки мультиметра</summary>
+          <div id="module-meter"></div>
+        </details>
+        <section class="panel reference">
+          <h2>Таблица цветов</h2>
+          <table>
+            <thead><tr><th scope="col">Цвет</th><th scope="col">Цифра</th><th scope="col">Множитель</th></tr></thead>
+            <tbody id="color-table"></tbody>
+          </table>
+          <p>В заданиях для четвёртого кольца доступны два допуска: золотое — ±5%, серебряное — ±10%.</p>
+          <p>1 кОм = 1000 Ом.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+.exercise-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.4rem 0 1rem; }
+.exercise-nav a { padding: .4rem .2rem; }
+.exercise-nav [aria-current="step"] { background: var(--mint); color: #10281a; border-color: var(--mint); }
+.resistor-lab { display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 1rem; align-items: start; margin-bottom: 2rem; }
+.exercise { display: grid; gap: 1rem; }
+[hidden] { display: none !important; }
+.exercise h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); }
+.exercise p, .reference p { line-height: 1.5; color: var(--muted); }
+.sample-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.sample { min-width: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .65rem; background: #22352e; }
+.sample h3 { font-size: 1rem; }
+.component { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: 1rem .35rem; min-height: 80px; }
+.component .resistor { width: 112px; height: 30px; flex-shrink: 0; }
+.component .resistor::before, .component .resistor::after { top: 13px; }
+.component .resistor i { width: 9%; background-color: var(--band, transparent); }
+.component .resistor i:last-child { width: 11%; margin-left: .4rem; }
+.component .terminal { flex: 0 0 auto; margin-inline: .45rem; }
+.sample .component { gap: .2rem; }
+.sample .component .resistor { width: clamp(64px, 11vw, 89px); }
+.sample .component .terminal { margin-inline: .3rem; width: 36px; height: 36px; }
+.entry { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.entry input {
+  min-width: 0;
+  width: 5.5rem;
+  flex: 1 1 4.8rem;
+  max-width: 12rem;
+  padding: .55rem .5rem;
+  color: inherit;
+  background: #101c19;
+  border: 1px solid #546b60;
+  border-radius: .55rem;
+  font: inherit;
+}
+.sample .entry button, .sample .entry select { padding-inline: .5rem; }
+.exercise-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; }
+.feedback { margin-top: .5rem; font-size: .9rem; }
+[data-tone="good"] { color: var(--mint) !important; }
+[data-tone="warn"] { color: var(--warm) !important; }
+.read-form { display: grid; gap: .5rem; justify-items: start; }
+.round { background: #12231b; border: 1px solid var(--line); border-radius: .65rem; padding: .8rem 1rem; }
+.round strong { display: block; font-size: 1.65rem; color: var(--mint); }
+.band-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(133px, 100%), 1fr)); gap: .65rem; }
+.band-controls label { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.band-controls select { width: 100%; padding-inline: .45rem; }
+.reference table { width: 100%; border-collapse: collapse; font-size: .875rem; margin-top: .5rem; }
+.reference th, .reference td { padding: .32rem .2rem; text-align: left; border-bottom: 1px solid var(--line); }
+.reference tbody th { font-weight: 400; }
+.reference p { margin-top: .65rem; }
+.swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; outline: 1px solid #a6b1a2; margin-right: .4rem; }
+@media (max-width: 850px) {
+  .resistor-lab { grid-template-columns: minmax(0, 1fr); }
+  .resistor-lab .sidebar { display: contents; }
+  .resistor-lab .instrument { order: -1; }
+  .resistor-lab .probe-dock { order: -2; }
+  .exercise h2 { scroll-margin-top: 5rem; }
+}
+@media (max-width: 480px) {
+  .sample-grid { grid-template-columns: 1fr; }
+}

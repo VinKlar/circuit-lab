@@ -1,0 +1,35 @@
+.practice-nav { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.practice-nav [aria-current] { color: #10281a; background: var(--mint); padding: 0 .4rem; border-radius: .25rem; text-decoration: none; }
+.practice-header { margin-top: 1rem; }
+.practice-header h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+.tray { padding: 1rem; background: #21342c; border-bottom: 1px solid var(--line); }
+.tray > p { color: var(--muted); margin: .35rem 0 .65rem; }
+.inventory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 104px), 1fr)); gap: .45rem; }
+.inventory-item { display: grid; justify-items: center; gap: .4rem; background: #15251d; border: 1px solid var(--line); border-radius: .5rem; padding: .5rem .25rem; text-align: center; font-size: .83rem; cursor: grab; touch-action: none; user-select: none; }
+.inventory-item[data-placed] { opacity: .55; cursor: default; }
+.inventory-item button { padding: .24rem .45rem; font-size: .83rem; }
+.inventory-item .illustration { height: 39px; transform: scale(.7); }
+.inventory-ghost { position: fixed; z-index: 8; pointer-events: none; display: grid; gap: .35rem; place-items: center; transform: translate(-50%, -55%); min-width: 115px; padding: .5rem; border: 1px solid var(--mint); border-radius: .45rem; background: #20342a; font-size: .85rem; }
+.inventory-ghost .illustration { min-height: 42px; transform: scale(.8); }
+.practice-board { padding-bottom: 1.3rem; min-height: 180px; }
+.practice-board[data-drop] { outline: 2px dashed var(--mint); outline-offset: -5px; }
+.practice-board .part { grid-template-rows: auto 70px auto 90px auto; padding: .55rem .35rem 1rem; }
+.practice-board .terminals { align-self: start; }
+.practice-empty { grid-column: 1 / -1; text-align: center; align-self: center; color: var(--muted); }
+.practice-board .part button.part-action { padding: .3rem .4rem; font-size: .82rem; }
+.practice-board .part-detail { min-height: 2.5rem; padding: .2rem 0; }
+.practice-board .resistor-form { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; padding-bottom: .35rem; }
+.resistor-form input { width: 5rem; max-width: 100%; padding: .3rem; background: #101c19; color: inherit; border: 1px solid var(--line); border-radius: .4rem; font: inherit; }
+.resistor-form .part-detail { width: 100%; min-height: 0; }
+.practice-markings i:nth-child(n) { background: var(--paint); }
+.practice-markings i:last-child { margin-left: .35rem; width: 11%; }
+.switch-art { width: 62px; border-bottom: 3px dotted #a7c3b5; height: 27px; position: relative; }
+.switch-art::after { content: ""; position: absolute; left: 4px; bottom: 2px; width: 51px; height: 4px; border-radius: 2px; background: #e4bc79; transform: rotate(-25deg); transform-origin: left; }
+.switch-art.closed::after { transform: rotate(0); }
+.practice-nav + .practice-header .intro { max-width: 64ch; }
+.practice-board .part-tools { display: grid; gap: .35rem; align-self: start; }
+.practice-board .part-tools button { position: relative; z-index: 2; }
+.tasks + .hint, .hint + .hint { margin-top: .6rem; }
+@media (max-width: 490px) {
+  .practice-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,44 @@
+.dmm {
+  border: 4px solid #d4a144; border-radius: 1.2rem; padding: .75rem;
+  background: #222628; color: #f5f0e5; box-shadow: inset 0 0 0 2px #121516;
+}
+.dmm-head { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
+.dmm-screen { margin-top: .55rem; padding: .36rem .55rem; min-height: 4rem; background: #c3d6a6; color: #182917; border: 2px solid #0a1009; border-radius: .4rem; }
+.dmm-indicator { display: block; font: 700 .85rem Consolas, monospace; }
+.dmm-screen output { display: block; text-align: right; font: 700 clamp(1.45rem, 4vw, 1.95rem) Consolas, monospace; font-variant-numeric: tabular-nums; }
+.dmm-controls, .dmm-jacks { display: flex; justify-content: space-between; align-items: center; gap: .3rem; }
+.dmm-controls { margin-top: .5rem; }
+.dmm-controls button, .dmm-controls select { font-size: .875rem; padding: .32rem .45rem; background: #363c3c; }
+.dmm-controls button[aria-pressed="true"] { background: #ffcf78; color: #221808; }
+.dmm-dial { position: relative; height: 205px; max-width: 270px; margin-inline: auto; }
+.dmm-dial button { position: absolute; translate: -50% -50%; min-width: 37px; height: 31px; padding: 0 .18rem; border-radius: 6px; background: #2d3434; font-size: .82rem; }
+.dmm-dial button[aria-pressed="true"] { color: #221808; background: #ffcf78; border-color: #ffcf78; }
+.dmm-knob { position: absolute; top: 50%; left: 50%; width: 5rem; height: 5rem; translate: -50% -50%; rotate: var(--direction, 0deg); transition: rotate .18s ease; border-radius: 50%; border: 3px solid #555b5c; background: radial-gradient(circle, #424749, #25292b 65%); box-shadow: 0 2px 5px #000a; }
+.dmm-knob::before { content: ""; position: absolute; width: .42rem; height: 1.45rem; top: .2rem; left: calc(50% - .21rem); border-radius: .2rem; background: #ffcf78; }
+.dmm-mode-name { min-height: 1.3em; margin-bottom: .55rem; text-align: center; font-size: .875rem; color: #ffcf78; }
+.dmm-jacks button, .dmm-com { display: grid; place-items: center; height: 40px; width: 47px; padding: 0; border-radius: 50%; background: #14191a; border: 2px solid #7d5652; font: 700 .75rem Consolas, monospace; }
+.dmm-jacks button[aria-pressed="true"] { background: #742d2c; border-color: #ff8e83; color: white; }
+.dmm-com { border-color: #b4c2bb; }
+.dmm-message { font-size: .875rem; min-height: 2.6em; margin-top: .55rem; line-height: 1.4; color: #d6e0db; }
+.dmm-clear { margin-top: .5rem; padding: .35rem .6rem; font-size: .875rem; }
+.dmm-series { margin-top: .5rem; margin-right: .35rem; padding: .35rem .6rem; font-size: .875rem; border-color: var(--mint); }
+.terminal[data-probe~="black"] { border-color: #fff; background: #202425; color: #fff; box-shadow: 0 0 0 2px #fff5; }
+.terminal[data-probe~="red"] { border-color: #ff9188; background: #9e302b; color: #fff; box-shadow: 0 0 0 2px #ff91885c; }
+.terminal[data-probe="black red"] { background: linear-gradient(90deg, #202425 50%, #9e302b 50%); border-color: #fff #ff9188 #ff9188 #fff; }
+.terminal[data-probe-hover] { outline: 3px dashed #ffcf78; outline-offset: 4px; }
+.probe-cables { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.dmm-probes, .probe-dock { display: flex; gap: .45rem; align-items: center; }
+.dmm-probes { margin-top: .6rem; }
+.probe-handle { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; flex: 1; touch-action: none; user-select: none; cursor: grab; font-size: .8rem; padding: .38rem .3rem; }
+.probe-handle:active { cursor: grabbing; }
+.probe-handle[aria-pressed="true"] { outline: 2px solid #ffcf78; outline-offset: 1px; background: #333f3b; color: #f5f0e5; }
+.probe-icon { width: .55rem; height: 1.42rem; transform: rotate(31deg); border: 1px solid #b6c6bd; border-radius: .35rem .35rem .2rem .2rem; background: #14191c; }
+.probe-icon::after { content: ""; position: absolute; bottom: -.3rem; left: calc(50% - 1px); width: 2px; height: .32rem; background: #e5eee9; }
+[data-lead="red"] .probe-icon { border-color: #f08177; background: #bd3939; }
+.probe-dock { display: none; }
+@media (max-width: 850px) {
+  .probe-dock { display: flex; position: sticky; z-index: 4; top: 0; padding: .4rem .5rem; border: 2px solid #222628; border-radius: .55rem; background: #222628; }
+  .probe-dock output { flex: 1.25; min-width: 0; min-height: 2rem; padding: .3rem .32rem; border-radius: .3rem; background: #c3d6a6; color: #182917; font: 700 .9rem Consolas, monospace; }
+  .probe-dock .probe-handle { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .dmm-knob { transition: none; } }

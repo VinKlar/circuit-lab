@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Песочница · Практикум по схемотехнике</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/multimeter.css?v=11">
+  <link rel="stylesheet" href="/sandbox.css?v=13">
+  <script src="/sandbox.js?v=14" type="module"></script>
+</head>
+<body>
+  <div class="sandbox-shell">
+    <header class="sandbox-header">
+      <nav class="sandbox-nav" aria-label="Разделы практикума">
+        <a href="/">Практикум по схемотехнике</a>
+        <a href="/sandbox?lesson=all">Уроки по цепям</a>
+        <a href="/sandbox?lesson=parts">Уроки по деталям</a>
+        <a href="/sandbox">Песочница</a>
+      </nav>
+      <h1 id="sandbox-title">Песочница</h1>
+    </header>
+    <main>
+      <section id="circuit-lessons" hidden></section>
+      <div class="sandbox-layout" id="sandbox-layout">
+      <aside class="sandbox-palette panel" aria-labelledby="palette-title">
+        <h2 id="palette-title">Детали</h2>
+        <p>Перетащи на доску или нажми, чтобы добавить.</p>
+        <div id="palette-items"></div>
+        <h2 class="sandbox-instrument-title">Приборы</h2>
+        <div class="sandbox-tools">
+          <button type="button" aria-controls="sandbox-multimeter" aria-expanded="false">Мультиметр</button>
+          <button type="button" aria-controls="sandbox-oscilloscope" aria-expanded="false">Осциллограф</button>
+        </div>
+      </aside>
+      <section class="sandbox-workspace panel" aria-labelledby="sheet-title">
+        <div class="sandbox-toolbar">
+          <h2 id="sheet-title">Доска</h2>
+          <div class="sandbox-view" role="group" aria-label="Вид доски">
+            <button type="button" id="sandbox-zoom-out" aria-label="Отдалить доску" title="Отдалить">−</button>
+            <output id="sandbox-zoom" aria-label="Масштаб доски">100%</output>
+            <button type="button" id="sandbox-zoom-in" aria-label="Приблизить доску" title="Приблизить">+</button>
+            <button type="button" id="sandbox-center">Центрировать</button>
+            <button type="button" id="sandbox-pan" aria-pressed="false" title="Перемещать вид перетаскиванием">Двигать вид</button>
+          </div>
+          <div class="sandbox-actions">
+            <button type="button" id="sandbox-power" aria-pressed="false" disabled>Включить питание</button>
+            <button type="button" id="sandbox-undo" disabled>Снять последний провод</button>
+            <button type="button" id="sandbox-reset" disabled>Очистить доску</button>
+          </div>
+        </div>
+        <div class="sandbox-scroll" id="sandbox-scroll">
+            <div id="sandbox-sheet" class="sandbox-sheet" tabindex="0" data-probe-viewport aria-label="Доска. Масштабируй колёсиком. Протяни рамку по пустому месту, чтобы выделить детали. Перемещай вид средней кнопкой мыши или стрелками. Нажми правой кнопкой на провод или деталь, чтобы открыть меню.">
+              <canvas id="sandbox-wires" aria-hidden="true"></canvas>
+              <div id="sandbox-marquee" class="sandbox-marquee" aria-hidden="true" hidden></div>
+              <div class="sandbox-empty" id="sandbox-empty">
+                <strong>Перетащи первую деталь</strong>
+                <p>Соединяй контакты перетаскиванием или двумя нажатиями.</p>
+              </div>
+            </div>
+        </div>
+        <div class="sandbox-status-row">
+          <p class="sandbox-status" id="sandbox-status" role="status">Питание выключено.</p>
+          <p id="sandbox-wire-selection" class="sandbox-wire-selection" role="status"></p>
+        </div>
+        <details class="sandbox-wire-list">
+          <summary>Провода <span id="sandbox-count">(0)</span></summary>
+          <ul id="sandbox-wire-items"></ul>
+        </details>
+      </section>
+      <aside class="sandbox-instruments" id="sandbox-instruments" aria-label="Измерительные приборы" hidden>
+        <section id="sandbox-oscilloscope" hidden></section>
+        <section id="sandbox-multimeter" hidden></section>
+      </aside>
+      </div>
+    </main>
+  </div>
+  <div id="sandbox-menu" class="sandbox-menu" role="menu" aria-label="Действия на доске" hidden></div>
+</body>
+</html>
